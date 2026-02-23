@@ -15,11 +15,11 @@ export default function TeamPage() {
                 <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[120px] opacity-20 animate-pulse delay-700"></div>
             </div>
 
-            <main className="max-w-7xl mx-auto px-6 py-24 md:py-32 relative z-10">
+            <main className="max-w-7xl mx-auto px-6 py-16 md:py-32 relative z-10">
 
                 {/* Hero Section */}
                 <ScrollAnimation delay={0.1}>
-                    <div className="text-center mb-24 mt-12 md:mt-20 relative">
+                    <div className="text-center mb-16 md:mb-24 mt-8 md:mt-20 relative">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -29,14 +29,14 @@ export default function TeamPage() {
                                 <span className="font-serif italic font-light text-blue-200">Practitioners!</span> Not just Professors.
                             </h1>
                         </motion.div>
-                        <p className="text-xl md:text-2xl text-slate-400 mb-8 font-light max-w-4xl mx-auto">
+                        <p className="text-base md:text-2xl text-slate-400 mb-8 font-light max-w-4xl mx-auto px-4 md:px-0">
                             <span className="md:whitespace-nowrap">We believe that students should only learn from those who have truly "been there".</span>
                         </p>
                     </div>
                 </ScrollAnimation>
 
                 {/* Standards Grid */}
-                <section className="mb-32">
+                <section className="mb-16 md:mb-32">
                     <ScrollAnimation>
                         <h2 className="text-3xl md:text-4xl font-bold text-center text-white mb-16">Our Mentor Standards</h2>
                         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -103,14 +103,14 @@ export default function TeamPage() {
                             <div className="p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-primary/50 transition-all text-left">
                                 <h3 className="text-xl font-bold text-white mb-2">For College Administrators</h3>
                                 <p className="text-slate-400 mb-6 text-sm">Empower your institution with a curriculum that delivers real results.</p>
-                                <Button className="w-full bg-white hover:bg-white/90 text-primary-foreground font-bold" asChild>
+                                <Button className="w-full bg-white hover:bg-white/90 text-primary-foreground font-bold h-12 md:h-10" asChild>
                                     <Link href="mailto:admin@hayagreeva.com">Partner With Us</Link>
                                 </Button>
                             </div>
                             <div className="p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-purple-500/50 transition-all text-left">
                                 <h3 className="text-xl font-bold text-white mb-2">For Professional Mentors</h3>
                                 <p className="text-slate-400 mb-6 text-sm">Share your industry expertise and shape the next generation.</p>
-                                <Button variant="outline" className="w-full border-white/20 text-white hover:bg-white/10 hover:text-white" asChild>
+                                <Button variant="outline" className="w-full border-white/20 text-white hover:bg-white/10 hover:text-white h-12 md:h-10" asChild>
                                     <Link href="mailto:mentors@hayagreeva.com">Join the Team</Link>
                                 </Button>
                             </div>

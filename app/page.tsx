@@ -86,9 +86,9 @@ export default function Home() {
             }}
             className="rounded-full"
           > */}
-          <Button size="lg" className="h-14 px-10 text-lg bg-white text-primary-foreground hover:bg-white/90 rounded-full shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] transition-all uppercase tracking-widest font-bold" asChild>
+          <Button size="lg" className="h-12 px-6 text-sm md:h-14 md:px-10 md:text-lg bg-white text-primary-foreground hover:bg-white/90 rounded-full shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] transition-all uppercase tracking-widest font-bold" asChild>
             <Link href="/courses">
-              Begin Your Chapter <ChevronRight className="ml-2 h-5 w-5" />
+              Begin Your Chapter <ChevronRight className="ml-2 h-4 w-4 md:h-5 md:w-5" />
             </Link>
           </Button>
           {/* </motion.div> */}
@@ -97,7 +97,7 @@ export default function Home() {
       </section>
 
       {/* 2. The Context / Wicked Problem */}
-      <section className="py-20 px-6 bg-[#02204a]/50 backdrop-blur-sm relative z-10 overflow-hidden">
+      <section className="py-12 md:py-20 px-6 bg-[#02204a]/50 backdrop-blur-sm relative z-10 overflow-hidden">
         {/* Danger Zone Ambient Glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-[1000px] bg-red-900/20 blur-[100px] rounded-full pointer-events-none"></div>
         <div className="absolute inset-0 border-y border-red-500/10 pointer-events-none md:hidden"></div> {/* Mobile border hint */}
@@ -172,7 +172,7 @@ export default function Home() {
 
       {/* 3. Video Placeholder (New) */}
       {/* 3. Video Placeholder (New) */}
-      <section className="h-screen bg-black flex items-center justify-center relative overflow-hidden">
+      <section className="h-[60vh] md:h-screen bg-black flex items-center justify-center relative overflow-hidden rounded-3xl md:rounded-none shadow-2xl md:shadow-none mx-6 md:mx-0 mt-6 md:mt-0">
         <video
           className="absolute inset-0 w-full h-full object-cover opacity-60"
           autoPlay
@@ -187,7 +187,7 @@ export default function Home() {
       </section>
 
       {/* 4. AI & Automation Filter */}
-      <section className="py-20 px-6 relative z-10">
+      <section className="py-16 md:py-20 px-6 relative z-10">
         <div className="max-w-5xl mx-auto">
           <ScrollAnimation disableAnimation={DISABLE_ANIMATIONS}>
             <div className="relative mt-8">
@@ -234,17 +234,17 @@ export default function Home() {
       </section>
 
       {/* 5. Closing Invitation */}
-      <section className="py-24 px-6 text-white text-center relative">
+      <section className="py-16 md:py-24 px-6 text-white text-center relative">
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay"></div>
         <div className="max-w-4xl mx-auto relative z-10">
           <ScrollAnimation disableAnimation={DISABLE_ANIMATIONS}>
-            <h2 className="text-3xl md:text-5xl font-bold mb-8 leading-[3px] tracking-tight">
+            <h2 className="text-3xl md:text-5xl font-bold mb-8 leading-tight md:leading-[1.1] tracking-tight">
               Built by people who take responsibility for shaping young minds seriously
             </h2>
             <p className="text-lg md:text-xl text-blue-100/80 mb-10 max-w-2xl mx-auto font-light">
               We invite colleges and mentors who value integrity to explore a meaningful professional association with us.
             </p>
-            <Button size="lg" className="h-14 px-10 text-lg bg-white text-primary-foreground hover:bg-white/90 rounded-full shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] transition-all uppercase tracking-widest font-bold" asChild>
+            <Button size="lg" className="h-12 px-6 text-sm md:h-14 md:px-10 md:text-lg bg-white text-primary-foreground hover:bg-white/90 rounded-full shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] transition-all uppercase tracking-widest font-bold" asChild>
               <Link href="mailto:contact@hayagreeva.com">Connect for Partnership</Link>
             </Button>
           </ScrollAnimation>
@@ -255,7 +255,7 @@ export default function Home() {
       <FAQSection />
 
       {/* 7. Join the Mission */}
-      <section className="py-20 px-6 relative z-10">
+      <section className="py-16 md:py-20 px-6 relative z-10">
         <div className="max-w-7xl mx-auto">
           <ScrollAnimation disableAnimation={DISABLE_ANIMATIONS}>
             <div className="relative rounded-3xl overflow-hidden p-12 text-center border border-white/10">

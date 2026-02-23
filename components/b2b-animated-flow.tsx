@@ -76,7 +76,7 @@ export function B2BAnimatedFlow() {
                                 <Layers className="w-10 h-10 text-[#003676]" />
                             </div>
                             <h3 className="text-xl font-bold text-[#003676] mb-2">Consultation</h3>
-                            <p className="text-slate-600 text-sm leading-relaxed px-2 bg-white/90 backdrop-blur-sm rounded-lg border border-slate-100 shadow-sm">
+                            <p className="text-slate-600 text-sm leading-relaxed px-2">
                                 We align our 120-hour program with your college's specific academic calendar.
                             </p>
                         </div>
@@ -88,7 +88,7 @@ export function B2BAnimatedFlow() {
                                 <Zap className="w-10 h-10 text-[#003676]" />
                             </div>
                             <h3 className="text-xl font-bold text-[#003676] mb-2">Integration</h3>
-                            <p className="text-slate-600 text-sm leading-relaxed px-2 bg-white/90 backdrop-blur-sm rounded-lg border border-slate-100 shadow-sm">
+                            <p className="text-slate-600 text-sm leading-relaxed px-2">
                                 The course is delivered on-campus, maintaining the sanctity of the classroom.
                             </p>
                         </div>
@@ -100,7 +100,7 @@ export function B2BAnimatedFlow() {
                                 <Users className="w-10 h-10 text-[#003676]" />
                             </div>
                             <h3 className="text-xl font-bold text-[#003676] mb-2">Selection</h3>
-                            <p className="text-slate-600 text-sm leading-relaxed px-2 bg-white/90 backdrop-blur-sm rounded-lg border border-slate-100 shadow-sm">
+                            <p className="text-slate-600 text-sm leading-relaxed px-2">
                                 Students choose the course through their institution, ensuring a committed group.
                             </p>
                         </div>
@@ -112,7 +112,7 @@ export function B2BAnimatedFlow() {
                                 <Target className="w-10 h-10 text-[#003676]" />
                             </div>
                             <h3 className="text-xl font-bold text-[#003676] mb-2">Outcome</h3>
-                            <p className="text-slate-600 text-sm leading-relaxed px-2 bg-white/90 backdrop-blur-sm rounded-lg border border-slate-100 shadow-sm">
+                            <p className="text-slate-600 text-sm leading-relaxed px-2">
                                 Graduates who are not just "placed," but ready for the workforce.
                             </p>
                         </div>
@@ -135,7 +135,7 @@ export function B2BAnimatedFlow() {
                         <div key={index} className="relative">
                             {/* Removed Number Circle */}
 
-                            <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-md">
+                            <div className="py-2">
                                 <div className="flex items-center gap-4 mb-3">
                                     <div className="p-3 rounded-lg bg-blue-50 text-[#003676]">
                                         <step.icon className="w-6 h-6" />

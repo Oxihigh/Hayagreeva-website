@@ -18,18 +18,18 @@ export default function AboutPage() {
                 <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-[120px] opacity-20 animate-pulse delay-1000"></div>
             </div>
 
-            <main className="max-w-4xl mx-auto px-6 pt-24 pb-12 relative z-10">
+            <main className="max-w-4xl mx-auto px-6 pb-12 relative z-10">
 
                 {/* Hero Section */}
                 <ScrollAnimation disableAnimation={DISABLE_ANIMATIONS} delay={0.1}>
-                    <div className="text-center mb-24 relative min-h-[60vh] flex flex-col justify-center">
+                    <div className="text-center mt-32 md:mt-24 mb-16 md:mb-24 relative min-h-[50vh] flex flex-col justify-center">
                         <motion.div
                             initial={DISABLE_ANIMATIONS ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: DISABLE_ANIMATIONS ? 0 : 0.8 }}
                         >
                             <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-200 to-cyan-400 drop-shadow-2xl">
-                                Bridging the Gap Between<br className="md:hidden" /> <span className="whitespace-nowrap"><span className="text-white">Education</span> & <span className="text-white">Employability</span></span>
+                                Bridging the Gap Between<br className="md:hidden" /> <span className="md:whitespace-nowrap"><span className="text-white">Education</span> & <span className="text-white">Employability</span></span>
                             </h1>
                         </motion.div>
                         <p className="text-xl md:text-2xl text-slate-400 mb-12 font-light max-w-3xl mx-auto">

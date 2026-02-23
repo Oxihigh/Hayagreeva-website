@@ -14,7 +14,7 @@ export default function CoursesPage() {
     <div className="min-h-screen bg-white text-slate-900 overflow-x-hidden flex flex-col">
 
       {/* --- TOP: HERO IMAGE SECTION --- */}
-      <section className="relative w-full pt-34 pb-16 md:pt-52 md:pb-48 overflow-hidden rounded-b-[40px] md:rounded-b-[80px] shrink-0">
+      <section className="relative w-full pt-36 pb-16 md:pt-52 md:pb-48 overflow-hidden rounded-b-[40px] md:rounded-b-[80px] shrink-0">
         {/* Background Image Element */}
         <div className="absolute inset-0 z-0">
           <img
@@ -35,7 +35,7 @@ export default function CoursesPage() {
                 transition={{ duration: 0.8 }}
                 className="inline-block"
               >
-                <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight text-white drop-shadow-lg">
+                <h1 className="text-4xl md:text-7xl font-bold mb-6 tracking-tight text-white drop-shadow-lg">
                   The Next Chapter
                 </h1>
               </motion.div>
@@ -52,10 +52,10 @@ export default function CoursesPage() {
       </section>
 
       {/* --- MIDDLE: WHITE CONTENT SECTION --- */}
-      <main className="flex-grow w-full max-w-7xl mx-auto px-6 py-24 md:py-32 relative z-10">
+      <main className="flex-grow w-full max-w-7xl mx-auto px-6 pt-16 md:pt-32 pb-0 relative z-10">
 
         {/* 4-Phase Curriculum Cards */}
-        <section className="mb-32">
+        <section className="mb-16 md:mb-32">
           {/* <ScrollAnimation> */}
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#003676]">
@@ -198,7 +198,7 @@ export default function CoursesPage() {
         </ScrollAnimation>
 
         {/* Video Placeholder */}
-        <section className="h-[60vh] md:h-screen w-full bg-slate-900 flex items-center justify-center relative overflow-hidden mb-32 rounded-3xl shadow-2xl">
+        <section className="h-[60vh] md:h-screen w-full bg-slate-900 flex items-center justify-center relative overflow-hidden mb-16 md:mb-32 rounded-3xl shadow-2xl">
           <video
             className="absolute inset-0 w-full h-full object-cover opacity-60"
             autoPlay
@@ -211,12 +211,30 @@ export default function CoursesPage() {
           <div className="absolute inset-0 bg-black/40 z-10"></div>
         </section>
 
-        {/* The "Anti-Motivational" Philosophy */}
-        <section className="mb-32">
-          <ScrollAnimation>
-            <div className="relative p-1 rounded-3xl bg-gradient-to-b from-red-500/20 via-transparent to-emerald-500/20">
-              <div className="bg-[#003676] rounded-[22px] p-8 md:p-12 border border-white/10 overflow-hidden shadow-2xl">
-                <h2 className="text-3xl font-bold mb-12 text-center text-white">The "Anti-Motivational" Philosophy</h2>
+      </main>
+
+      {/* --- THE "ANTI-MOTIVATIONAL" PHILOSOPHY (Docked to Footer) --- */}
+      <section className="w-full relative z-20 flex justify-center px-6 -mb-px">
+        <div className="w-full max-w-7xl relative">
+
+          {/* Left Curve connecting to footer */}
+          <div className="absolute -left-12 md:-left-20 bottom-0 w-12 h-12 md:w-20 md:h-20 pointer-events-none z-30">
+            <svg viewBox="0 0 100 100" className="w-full h-full text-[#003676] fill-current" preserveAspectRatio="none">
+              <path d="M 100 100 H 0 A 100 100 0 0 0 100 0 V 100 Z" />
+            </svg>
+          </div>
+
+          {/* Right Curve connecting to footer */}
+          <div className="absolute -right-12 md:-right-20 bottom-0 w-12 h-12 md:w-20 md:h-20 pointer-events-none z-30">
+            <svg viewBox="0 0 100 100" className="w-full h-full text-[#003676] fill-current" preserveAspectRatio="none">
+              <path d="M 0 100 H 100 A 100 100 0 0 1 0 0 V 100 Z" />
+            </svg>
+          </div>
+
+          <ScrollAnimation disableAnimation={true}>
+            <div className="relative p-1 pb-0 rounded-t-[32px] md:rounded-t-[48px] bg-gradient-to-b from-red-500/20 via-transparent to-[#003676]">
+              <div className="bg-[#003676] rounded-t-[30px] md:rounded-t-[46px] rounded-b-none p-8 md:p-12 border-t border-l border-r border-white/10 overflow-hidden shadow-2xl relative object-cover">
+                <h2 className="text-3xl font-bold mb-12 text-center text-white">The &quot;Anti-Motivational&quot; Philosophy</h2>
 
                 <div className="grid md:grid-cols-2 gap-12 relative">
                   {/* VS Badge */}
@@ -259,12 +277,11 @@ export default function CoursesPage() {
               </div>
             </div>
           </ScrollAnimation>
-        </section>
-
-      </main>
+        </div>
+      </section>
 
       {/* --- BOTTOM: BLUE CTA SECTION --- */}
-      <section className="bg-[#003676] py-24 relative overflow-hidden shrink-0 rounded-t-[40px] md:rounded-t-[80px] -mt-16 pt-32">
+      <section className="bg-[#003676] pb-16 md:pb-24 relative overflow-hidden shrink-0 pt-16 md:pt-24 z-10">
         {/* Background Effects */}
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-[20%] -right-[10%] w-[600px] h-[600px] bg-blue-400/20 rounded-full blur-[100px] opacity-30"></div>
