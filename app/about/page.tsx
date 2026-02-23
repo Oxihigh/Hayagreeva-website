@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 
 export default function AboutPage() {
-    const DISABLE_ANIMATIONS = true;
+    const DISABLE_ANIMATIONS = false;
 
     return (
         <div className="min-h-screen bg-background text-foreground relative overflow-hidden">
@@ -124,25 +124,6 @@ export default function AboutPage() {
                     </ScrollAnimation>
                 </section>
 
-                {/* The Name */}
-                <section className="mb-24">
-                    <ScrollAnimation disableAnimation={DISABLE_ANIMATIONS}>
-                        <div className="flex flex-col md:flex-row items-center gap-10">
-                            <div className="flex-1">
-                                <h2 className="text-3xl md:text-4xl font-bold mb-4">Why "Hayagreeva"?</h2>
-                                <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-                                    In ancient tradition, <strong>Hayagreeva</strong> is the embodiment of knowledge and wisdom. We chose this name to reflect our commitment to true learning—knowledge that removes darkness and empowers action.
-                                </p>
-                                <p className="text-lg text-muted-foreground leading-relaxed">
-                                    Skillspheree represents the holistic ecosystem we create around the student, encompassing technical skills, and life skills.
-                                </p>
-                            </div>
-                            <div className="flex-shrink-0 bg-primary/10 p-8 rounded-full animate-pulse">
-                                <Award className="w-24 h-24 text-primary" />
-                            </div>
-                        </div>
-                    </ScrollAnimation>
-                </section>
 
                 {/* CTA */}
                 <ScrollAnimation disableAnimation={DISABLE_ANIMATIONS}>
