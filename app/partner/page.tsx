@@ -156,8 +156,8 @@ export default function PartnerPage() {
                                 <div>
                                     <h3 className="text-xl font-bold mb-2">Email Us Directly</h3>
                                     <p className="text-blue-100 leading-relaxed text-sm">
-                                        admin@hayagreeva.com<br />
-                                        contact@hayagreeva.com
+                                        founder@hayagreevaskillspheree.com<br />
+
                                     </p>
                                 </div>
                             </div>

@@ -451,7 +451,7 @@ export default function CareersPage() {
                                         We are always open to connecting with talented people. Send your resume directly to:
                                     </p>
                                 </div>
-                                <a href="mailto:Contactus@hayagreevaskillspheree.com" className="sm:ml-auto px-6 py-3 bg-white/10 hover:bg-white/20 font-semibold rounded-xl transition-colors border border-white/10 text-white whitespace-nowrap">
+                                <a href="mailto: founder@hayagreevaskillspheree.com" className="sm:ml-auto px-6 py-3 bg-white/10 hover:bg-white/20 font-semibold rounded-xl transition-colors border border-white/10 text-white whitespace-nowrap">
                                     Email Us
                                 </a>
                             </div>
