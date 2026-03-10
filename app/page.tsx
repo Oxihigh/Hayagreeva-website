@@ -245,7 +245,7 @@ export default function Home() {
               We invite colleges and mentors who value integrity to explore a meaningful professional association with us.
             </p>
             <Button size="lg" className="h-12 px-6 text-sm md:h-14 md:px-10 md:text-lg bg-white text-primary-foreground hover:bg-white/90 rounded-full shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] transition-all uppercase tracking-widest font-bold" asChild>
-              <Link href="mailto:contact@hayagreeva.com">Connect for Partnership</Link>
+              <Link href="/partner">Connect for Partnership</Link>
             </Button>
           </ScrollAnimation>
         </div>
@@ -268,14 +268,14 @@ export default function Home() {
                   <h3 className="text-xl font-bold text-white mb-2">For College Administrators</h3>
                   <p className="text-slate-400 mb-6 text-sm">Empower your institution with a curriculum that delivers real results.</p>
                   <Button className="w-full bg-white hover:bg-white/90 text-primary-foreground font-bold" asChild>
-                    <Link href="mailto:admin@hayagreeva.com">Partner With Us</Link>
+                    <Link href="/partner">Partner With Us</Link>
                   </Button>
                 </div>
                 <div className="p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-purple-500/50 transition-all text-left">
                   <h3 className="text-xl font-bold text-white mb-2">For Professional Mentors</h3>
                   <p className="text-slate-400 mb-6 text-sm">Share your industry expertise and shape the next generation.</p>
                   <Button variant="outline" className="w-full border-white/20 text-white hover:bg-white/10 hover:text-white" asChild>
-                    <Link href="mailto:mentors@hayagreeva.com">Join the Team</Link>
+                    <Link href="/careers">Join the Team</Link>
                   </Button>
                 </div>
               </div>

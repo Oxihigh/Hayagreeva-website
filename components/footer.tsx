@@ -46,7 +46,7 @@ export function Footer() {
                                 size="lg"
                                 className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-12 px-8 shadow-lg shadow-primary/20"
                             >
-                                <Link href="#contact" className="flex items-center gap-2">
+                                <Link href="/partner" className="flex items-center gap-2">
                                     Contact Us Now <ArrowUpRight className="h-4 w-4" />
                                 </Link>
                             </Button>
@@ -63,7 +63,8 @@ export function Footer() {
                                 <li><Link href="/about" className="hover:text-primary transition-colors">About Us</Link></li>
                                 <li><Link href="/courses" className="hover:text-primary transition-colors">Our Course</Link></li>
                                 <li><Link href="/team" className="hover:text-primary transition-colors">Mentors</Link></li>
-                                <li><Link href="#contact" className="hover:text-primary transition-colors">Partner with Us</Link></li>
+                                <li><Link href="/careers" className="hover:text-primary transition-colors">Join Us / Careers</Link></li>
+                                <li><Link href="/partner" className="hover:text-primary transition-colors">Partner with Us</Link></li>
                             </ul>
                         </div>
                     </div>
@@ -78,7 +79,7 @@ export function Footer() {
                                 asChild
                                 className="w-full bg-[#8bc34a] hover:bg-[#7cb342] text-white font-bold h-12 rounded-none mt-4 text-base"
                             >
-                                <Link href="mailto:contact@hayagreeva.com" className="flex items-center justify-center gap-2">
+                                <Link href="/partner" className="flex items-center justify-center gap-2">
                                     Partner With Us <ArrowUpRight className="h-5 w-5" />
                                 </Link>
                             </Button>
@@ -107,7 +108,7 @@ export function Footer() {
                         <div>
                             <h5 className="font-bold mb-4 text-white">Email Us</h5>
                             <p className="text-sm text-slate-400">
-                                bareddys.pvt.ltd.hr@gmail.com
+                                founder@hayagreevaskillspheree.com
                             </p>
                         </div>
                         {/* Follow Us */}

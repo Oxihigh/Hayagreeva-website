@@ -144,7 +144,7 @@ export default function AboutPage() {
                                 <h3 className="text-xl font-bold text-white mb-2">For Professional Mentors</h3>
                                 <p className="text-slate-400 mb-6 text-sm">Share your industry expertise and shape the next generation.</p>
                                 <Button variant="outline" className="w-full border-white/20 text-white hover:bg-white/10 hover:text-white" asChild>
-                                    <Link href="mailto:mentors@hayagreeva.com">Join the Team</Link>
+                                    <Link href="/careers">Join the Team</Link>
                                 </Button>
                             </div>
                         </div>

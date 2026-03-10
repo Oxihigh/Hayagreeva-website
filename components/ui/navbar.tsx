@@ -60,7 +60,7 @@ export function Navbar() {
 
                 <div className="hidden md:block">
                     <Button size="sm" className="h-10 rounded-full px-6 text-sm bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm transition-all font-semibold" asChild>
-                        <Link href="/#contact">Partner</Link>
+                        <Link href="/partner">Partner</Link>
                     </Button>
                 </div>
 
@@ -87,7 +87,7 @@ export function Navbar() {
                                     </Link>
                                 ))}
                                 <Button size="lg" className="mt-4 rounded-full w-full bg-white hover:bg-blue-50 text-[#003676] font-bold" asChild onClick={() => setIsOpen(false)}>
-                                    <Link href="/#contact">Partner With Us</Link>
+                                    <Link href="/partner">Partner With Us</Link>
                                 </Button>
                             </nav>
                         </SheetContent>
