@@ -22,9 +22,7 @@ export async function POST(req: Request) {
         }
 
         const transporter = nodemailer.createTransport({
-            host: 'smtp.hostinger.com',
-            port: 465, // True for 465, false for other ports
-            secure: true,
+            service: 'gmail',
             auth: {
                 user: process.env.EMAIL_USER,
                 pass: process.env.EMAIL_PASS,
