@@ -84,7 +84,7 @@ export default function PartnerPage() {
                 toast({
                     variant: "destructive",
                     title: "Error",
-                    description: data.error || "Failed to submit inquiry. Please try again.",
+                    description: data.details || data.error || "Failed to submit inquiry. Please try again.",
                 })
             }
         } catch (error) {

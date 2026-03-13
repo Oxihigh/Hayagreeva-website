@@ -235,7 +235,7 @@ export default function CareersPage() {
                 toast({
                     variant: "destructive",
                     title: "Error",
-                    description: data.error || "Failed to submit application. Please try again.",
+                    description: data.details || data.error || "Failed to submit application. Please try again.",
                 })
             }
         } catch (error) {

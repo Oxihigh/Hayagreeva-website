@@ -27,6 +27,8 @@ export async function POST(req: Request) {
                 user: process.env.EMAIL_USER,
                 pass: process.env.EMAIL_PASS,
             },
+            debug: true, // Enable debug output
+            logger: true, // Log to console
         });
 
         const mailOptions = {
@@ -73,7 +75,14 @@ ${goals || 'N/A'}
 
         return NextResponse.json({ success: true, message: 'Partnership inquiry submitted successfully' }, { status: 200 });
     } catch (error) {
-        console.error('Error sending email:', error);
-        return NextResponse.json({ error: 'Failed to send inquiry' }, { status: 500 });
+        console.error('Detailed error sending partnership inquiry:', {
+            error,
+            message: error instanceof Error ? error.message : 'Unknown error',
+            stack: error instanceof Error ? error.stack : undefined
+        });
+        return NextResponse.json({ 
+            error: 'Failed to send inquiry', 
+            details: error instanceof Error ? error.message : 'Unknown error'
+        }, { status: 500 });
     }
 }
