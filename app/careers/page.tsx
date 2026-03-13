@@ -206,12 +206,22 @@ export default function CareersPage() {
             // Append the file
             submitData.append('resume', resumeFile)
 
+            console.log('Starting career application submission to /api/contact', formData);
             const res = await fetch('/api/contact', {
                 method: 'POST',
                 body: submitData,
             })
 
-            const data = await res.json()
+            console.log('Response received from /api/contact:', res.status, res.statusText);
+
+            let data;
+            try {
+                data = await res.json()
+                console.log('Parsed response data:', data);
+            } catch (jsonError) {
+                console.error('Failed to parse response JSON:', jsonError);
+                data = { error: 'Invalid server response' };
+            }
 
             if (res.ok) {
                 toast({
@@ -239,10 +249,11 @@ export default function CareersPage() {
                 })
             }
         } catch (error) {
+            console.error('Career application submission error:', error);
             toast({
                 variant: "destructive",
                 title: "Error",
-                description: "An unexpected error occurred. Please try again.",
+                description: error instanceof Error ? `Client Error: ${error.message}` : "An unexpected error occurred. Please try again.",
             })
         } finally {
             setIsSubmitting(false)

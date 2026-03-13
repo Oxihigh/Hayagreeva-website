@@ -52,6 +52,7 @@ export default function PartnerPage() {
         setIsSubmitting(true)
 
         try {
+            console.log('Starting partnership inquiry submission to /api/partner', formData);
             const res = await fetch('/api/partner', {
                 method: 'POST',
                 headers: {
@@ -60,7 +61,16 @@ export default function PartnerPage() {
                 body: JSON.stringify(formData),
             })
 
-            const data = await res.json()
+            console.log('Response received from /api/partner:', res.status, res.statusText);
+
+            let data;
+            try {
+                data = await res.json()
+                console.log('Parsed response data:', data);
+            } catch (jsonError) {
+                console.error('Failed to parse response JSON:', jsonError);
+                data = { error: 'Invalid server response' };
+            }
 
             if (res.ok) {
                 toast({
@@ -88,10 +98,11 @@ export default function PartnerPage() {
                 })
             }
         } catch (error) {
+            console.error('Click event / form submission error:', error);
             toast({
                 variant: "destructive",
                 title: "Error",
-                description: "An unexpected error occurred. Please try again.",
+                description: error instanceof Error ? `Client Error: ${error.message}` : "An unexpected error occurred. Please try again.",
             })
         } finally {
             setIsSubmitting(false)
