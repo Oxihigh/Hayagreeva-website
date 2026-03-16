@@ -36,18 +36,75 @@ const jobsList: Job[] = [
         type: 'Internship',
         location: 'Bangalore (Hybrid)',
         department: 'Human Resources',
-        description: 'We are looking for a highly motivated HR Intern to join our team. You will support our daily HR operations and assist in recruitment, employee engagement, and onboarding processes.',
+        description: 'We are looking for a motivated HR Intern to support our HR team in day-to-day operations and recruitment activities at Hayagreeva Skillspheree. Gain hands-on experience in recruitment coordination, candidate communication, documentation, and internal HR processes. Duration: 3–6 Months (Extendable based on performance).',
         responsibilities: [
-            'Assist in screening resumes and scheduling interviews.',
-            'Maintain and update employee records and HR databases.',
-            'Help organize employee engagement activities and events.',
-            'Support the onboarding process for new hires.'
+            'Assist the HR team in sourcing candidates through job portals, social media, and campus networks.',
+            'Help screen resumes and shortlist candidates for interviews.',
+            'Coordinate interview schedules and communicate with candidates.',
+            'Support candidate follow-ups, interview confirmations, and maintain clear professional communication with applicants.',
+            'Maintain candidate databases and recruitment trackers.',
+            'Assist in organizing employee and candidate records, and preparing onboarding documents.',
+            'Support HR executives in day-to-day operational tasks including attendance tracking and basic HR data management.',
+            'Assist in identifying potential talent sources such as colleges and professional networks.',
+            'Support coordination activities related to talent engagement initiatives when required.'
         ],
         requirements: [
-            'Currently pursuing or recently completed a degree in Human Resources, Business Administration, or a related field.',
-            'Strong organizational and time-management skills.',
-            'Excellent written and verbal communication skills.',
-            'Ability to handle sensitive information with confidentiality.'
+            'Students or recent graduates pursuing/holding a degree in Human Resources, Business Administration, Management, or related fields.',
+            'Good communication and interpersonal skills.',
+            'Basic organizational and administrative abilities.',
+            'Willingness to learn and adapt with attention to detail.',
+            'Professional attitude, reliability, and ability to handle tasks responsibly.',
+            'Practical HR experience and internship certificate upon successful completion.',
+            'Opportunity for full-time employment based on performance.'
+        ]
+    },
+    {
+        id: 'hr-executive-1',
+        title: 'HR Executive',
+        type: 'Full-Time',
+        location: 'Bangalore (Hybrid)',
+        department: 'Human Resources',
+        description: 'We are looking for a proactive and organized HR Executive to strengthen and manage the people function at Hayagreeva Skillspheree. This role covers end-to-end recruitment, onboarding, employee engagement, HR operations, and talent outreach — critical to building a disciplined, high-performing team culture.',
+        responsibilities: [
+            'Identify hiring needs across departments and manage end-to-end recruitment including sourcing, screening, and conducting initial HR interviews.',
+            'Manage employee onboarding, orientation, and documentation including contracts and HR records.',
+            'Organize employee engagement initiatives and act as a bridge between employees and management.',
+            'Maintain HR policies, attendance records, payroll coordination, and leave management.',
+            'Support talent outreach through career events, campus interactions, and professional networking to strengthen the talent pipeline.',
+            'Coordinate internship programs with colleges and educational institutions, including intern recruitment, onboarding, and performance tracking.',
+            'Ensure compliance with company policies and HR procedures.'
+        ],
+        requirements: [
+            'Bachelor\'s degree in Human Resources, Business Administration, Management, or a related field.',
+            '0–3 years of experience in HR or recruitment (preferred); fresh graduates with strong organizational and communication skills may also apply.',
+            'Strong communication, interpersonal, and documentation skills.',
+            'High level of organization and attention to detail with the ability to handle confidential information professionally.',
+            'Ability to manage multiple tasks simultaneously with a problem-solving mindset.',
+            'Performance-based growth with opportunities to grow into Senior HR Manager, Talent Acquisition Lead, or People Operations Manager.'
+        ]
+    },
+    {
+        id: 'bde-1',
+        title: 'Business Development Executive',
+        type: 'Full-Time',
+        location: 'Bangalore (Field Role)',
+        department: 'Business Development',
+        description: 'We are looking for a highly driven Business Development Executive to build institutional relationships and expand Hayagreeva Skillspheree\'s presence across schools and colleges. This is a field-intensive role requiring frequent travel, strong communication skills, and the ability to convert institutional meetings into long-term partnerships.',
+        responsibilities: [
+            'Identify and approach potential partner institutions including schools, colleges, and educational organizations; build relationships with principals, management teams, and placement officers.',
+            'Generate qualified leads through field visits, networking, and referrals; convert institutional leads into confirmed partnerships and maintain a strong pipeline.',
+            'Conduct structured presentations and meetings with decision-makers to demonstrate the value of company programs for students and institutions.',
+            'Maintain long-term relationships with partner institutions and ensure smooth communication between institutions and internal teams.',
+            'Explore new cities and institutions for partnership opportunities; collect market insights and competitor information for strategic planning.',
+            'Maintain proper documentation of meetings, leads, and conversions; submit weekly activity reports and track performance against assigned targets.'
+        ],
+        requirements: [
+            'Bachelor\'s degree in Business Administration, Marketing, Management, or a related field.',
+            '0–3 years of experience in business development, sales, or institutional outreach (preferred); freshers with strong communication skills can apply.',
+            'Strong communication, presentation, and negotiation skills with confidence in meeting senior institutional leaders.',
+            'Self-driven, target-oriented mindset with the ability to work independently in field environments.',
+            'Willingness to travel frequently within the city and occasionally intercity as required.',
+            'High performers may grow into Senior Business Development Manager, Regional Partnership Manager, or Strategic Alliances Lead.'
         ]
     },
     {
@@ -322,6 +379,8 @@ export default function CareersPage() {
                         </SelectTrigger>
                         <SelectContent className="bg-[#002855] border-white/10 text-white">
                             <SelectItem value="HR Intern" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">HR Intern</SelectItem>
+                            <SelectItem value="HR Executive" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">HR Executive</SelectItem>
+                            <SelectItem value="Business Development Executive" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">Business Development Executive</SelectItem>
                             <SelectItem value="Digital Marketer" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">Digital Marketer</SelectItem>
                             <SelectItem value="Graphic Designer" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">Graphic Designer</SelectItem>
                             <SelectItem value="Developer" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">Developer</SelectItem>
