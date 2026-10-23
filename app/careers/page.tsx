@@ -96,59 +96,6 @@ const jobsList: Job[] = [
         ]
     },
     {
-        id: 'hr-intern-1',
-        title: 'HR Intern',
-        type: 'Internship',
-        location: 'Bangalore (Hybrid)',
-        department: 'Human Resources',
-        description: 'We are looking for a motivated HR Intern to support our HR team in day-to-day operations and recruitment activities at Hayagreeva Skillspheree. Gain hands-on experience in recruitment coordination, candidate communication, documentation, and internal HR processes. Duration: 3–6 Months (Extendable based on performance).',
-        responsibilities: [
-            'Assist the HR team in sourcing candidates through job portals, social media, and campus networks.',
-            'Help screen resumes and shortlist candidates for interviews.',
-            'Coordinate interview schedules and communicate with candidates.',
-            'Support candidate follow-ups, interview confirmations, and maintain clear professional communication with applicants.',
-            'Maintain candidate databases and recruitment trackers.',
-            'Assist in organizing employee and candidate records, and preparing onboarding documents.',
-            'Support HR executives in day-to-day operational tasks including attendance tracking and basic HR data management.',
-            'Assist in identifying potential talent sources such as colleges and professional networks.',
-            'Support coordination activities related to talent engagement initiatives when required.'
-        ],
-        requirements: [
-            'Students or recent graduates pursuing/holding a degree in Human Resources, Business Administration, Management, or related fields.',
-            'Good communication and interpersonal skills.',
-            'Basic organizational and administrative abilities.',
-            'Willingness to learn and adapt with attention to detail.',
-            'Professional attitude, reliability, and ability to handle tasks responsibly.',
-            'Practical HR experience and internship certificate upon successful completion.',
-            'Opportunity for full-time employment based on performance.'
-        ]
-    },
-    {
-        id: 'hr-executive-1',
-        title: 'HR Executive',
-        type: 'Full-Time',
-        location: 'Bangalore (Hybrid)',
-        department: 'Human Resources',
-        description: 'We are looking for a proactive and organized HR Executive to strengthen and manage the people function at Hayagreeva Skillspheree. This role covers end-to-end recruitment, onboarding, employee engagement, HR operations, and talent outreach — critical to building a disciplined, high-performing team culture.',
-        responsibilities: [
-            'Identify hiring needs across departments and manage end-to-end recruitment including sourcing, screening, and conducting initial HR interviews.',
-            'Manage employee onboarding, orientation, and documentation including contracts and HR records.',
-            'Organize employee engagement initiatives and act as a bridge between employees and management.',
-            'Maintain HR policies, attendance records, payroll coordination, and leave management.',
-            'Support talent outreach through career events, campus interactions, and professional networking to strengthen the talent pipeline.',
-            'Coordinate internship programs with colleges and educational institutions, including intern recruitment, onboarding, and performance tracking.',
-            'Ensure compliance with company policies and HR procedures.'
-        ],
-        requirements: [
-            'Bachelor\'s degree in Human Resources, Business Administration, Management, or a related field.',
-            '0–3 years of experience in HR or recruitment (preferred); fresh graduates with strong organizational and communication skills may also apply.',
-            'Strong communication, interpersonal, and documentation skills.',
-            'High level of organization and attention to detail with the ability to handle confidential information professionally.',
-            'Ability to manage multiple tasks simultaneously with a problem-solving mindset.',
-            'Performance-based growth with opportunities to grow into Senior HR Manager, Talent Acquisition Lead, or People Operations Manager.'
-        ]
-    },
-    {
         id: 'bde-1',
         title: 'Business Development Executive',
         type: 'Full-Time',
@@ -173,26 +120,6 @@ const jobsList: Job[] = [
         ]
     },
     {
-        id: 'digital-marketer-1',
-        title: 'Digital Marketer',
-        type: 'Full-Time',
-        location: 'Bangalore',
-        department: 'Marketing',
-        description: 'Join our marketing team to build and execute digital marketing campaigns. As a Digital Marketer, you will be responsible for driving targeted traffic, generating leads, and maximizing ROI across various digital channels.',
-        responsibilities: [
-            'Plan and execute SEO/SEM, email, social media, and display advertising campaigns.',
-            'Measure and report performance of all digital marketing campaigns.',
-            'Identify trends and insights to optimize spend and performance.',
-            'Collaborate with the design team to create engaging content.'
-        ],
-        requirements: [
-            'Proven working experience in digital marketing.',
-            'Demonstrable experience leading and managing SEO/SEM, marketing database, email, social media and/or display advertising campaigns.',
-            'Solid knowledge of website analytics tools (e.g., Google Analytics).',
-            'Analytical mindset and critical thinking.'
-        ]
-    },
-    {
         id: 'graphic-designer-1',
         title: 'Graphic Designer',
         type: 'Full-Time',
@@ -210,26 +137,6 @@ const jobsList: Job[] = [
             'Familiarity with design software and technologies (e.g., Adobe Creative Suite, Figma).',
             'A keen eye for aesthetics and details.',
             'Excellent communication skills to present and explain designs.'
-        ]
-    },
-    {
-        id: 'developer-1',
-        title: 'Developer',
-        type: 'Full-Time',
-        location: 'Bangalore (Hybrid)',
-        department: 'Engineering',
-        description: 'We are looking for a talented Developer to build and maintain high-quality web applications. You will work closely with our product and design teams to deliver exceptional user experiences.',
-        responsibilities: [
-            'Write clean, scalable, and well-documented code.',
-            'Collaborate with cross-functional teams to define, design, and ship new features.',
-            'Troubleshoot, test and maintain the core product software and databases.',
-            'Continuously discover, evaluate, and implement new technologies.'
-        ],
-        requirements: [
-            'Proven software development experience in React/Next.js and Node.js.',
-            'Strong understanding of web core technologies (HTML, CSS, JavaScript/TypeScript).',
-            'Experience with database management (SQL/NoSQL).',
-            'Familiarity with version control (Git) and CI/CD pipelines.'
         ]
     }
 ];
@@ -445,12 +352,8 @@ export default function CareersPage() {
                         <SelectContent className="bg-[#002855] border-white/10 text-white">
                             <SelectItem value="Growth & Outreach Associate — Intern" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">Growth & Outreach Associate — Intern</SelectItem>
                             <SelectItem value="Market Intelligence & Research Associate — Intern" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">Market Intelligence & Research Associate — Intern</SelectItem>
-                            <SelectItem value="HR Intern" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">HR Intern</SelectItem>
-                            <SelectItem value="HR Executive" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">HR Executive</SelectItem>
                             <SelectItem value="Business Development Executive" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">Business Development Executive</SelectItem>
-                            <SelectItem value="Digital Marketer" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">Digital Marketer</SelectItem>
                             <SelectItem value="Graphic Designer" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">Graphic Designer</SelectItem>
-                            <SelectItem value="Developer" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">Developer</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
