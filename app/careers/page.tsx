@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
-import { Mail, MapPin, Send, Loader2, Briefcase, ArrowLeft, Clock, MonitorPlay, ChevronRight } from 'lucide-react'
+import { Mail, MapPin, Send, Loader2, Briefcase, ArrowLeft, Clock, MonitorPlay, ChevronRight, Award, Sparkles } from 'lucide-react'
 import { useToast } from '@/components/ui/use-toast'
 import {
     Select,
@@ -26,10 +26,75 @@ interface Job {
     description: string;
     responsibilities: string[];
     requirements: string[];
+    mission?: string;
+    tags?: string[];
+    duration?: string;
+    benefits?: string[];
 }
 
 // Mock data for available roles
 const jobsList: Job[] = [
+    {
+        id: 'growth-outreach-intern',
+        title: 'Growth & Outreach Associate — Intern',
+        type: 'Internship',
+        location: 'Bareddys Private Limited',
+        department: 'Growth & Outreach',
+        mission: 'Start conversations. Build connections. Create opportunities.',
+        tags: ['Sales', 'Communication', 'Lead Generation', 'Partnerships'],
+        duration: '1–3 Months',
+        description: "We're looking for someone who can communicate confidently, pitch ideas, connect with the right people, and turn cold leads into meaningful business conversations. You'll work on outreach to colleges, institutions, companies, and other potential partners across our business initiatives.",
+        responsibilities: [
+            'Make outbound calls to colleges, universities, businesses, and relevant prospects.',
+            'Explain our programs, services, events, and business offerings clearly and confidently.',
+            'Identify the right decision-makers and understand their requirements.',
+            'Generate leads, follow up on inquiries, schedule meetings, and support conversions.',
+            'Handle basic objections and communicate the value of our offerings.',
+            'Maintain call logs, lead sheets, and follow-up records.',
+            'Work with the team to improve outreach strategies and achieve measurable results.'
+        ],
+        requirements: [
+            'Confident communicators who aren\'t afraid to pick up the phone.',
+            'People who can persuade, explain, listen, and think on their feet.',
+            'Students or freshers interested in sales, marketing, business development, or entrepreneurship.',
+            'Candidates comfortable using Google Sheets and basic digital tools.'
+        ],
+        benefits: [
+            'Real-world sales experience and professional business communication skills.',
+            'Direct exposure to institutional decision-makers and business leaders.',
+            'Hands-on experience contributing directly to actual business growth.',
+            'Internship certificate upon successful completion.'
+        ]
+    },
+    {
+        id: 'market-intel-research-intern',
+        title: 'Market Intelligence & Research Associate — Intern',
+        type: 'Internship',
+        location: 'Bareddys Private Limited',
+        department: 'Market Intelligence & Analytics',
+        mission: 'Find the data. Decode the market. Spot the opportunity.',
+        tags: ['Data Mining', 'Market Research', 'Analytics', 'Opportunity Mapping'],
+        duration: '1–3 Months',
+        description: "We're looking for a curious, analytical thinker who enjoys researching, investigating, connecting information, and uncovering opportunities. You'll help us build reliable databases, understand markets, research competitors, and find the information the business needs to make better decisions.",
+        responsibilities: [
+            'Research colleges, companies, institutions, potential clients, sponsors, and business opportunities.',
+            'Prepare concise research reports, comparison sheets, and actionable recommendations.',
+            'Build and maintain verified databases and prospect mapping trackers.',
+            'Analyze market trends, competitor intelligence, and emerging partnership opportunities.'
+        ],
+        requirements: [
+            'Curious minds who enjoy digging deeper and finding answers.',
+            'Candidates with logical thinking and strong attention to detail.',
+            'Students or freshers interested in market research, analytics, business intelligence, or strategy.',
+            'People comfortable with spreadsheets and online research; familiarity with AI tools is a plus.'
+        ],
+        benefits: [
+            'Hands-on research and data analysis experience.',
+            'Professional database-building skills and market intelligence exposure.',
+            'Direct exposure to business strategy and decision-making.',
+            'Tangible research projects for your portfolio and internship certificate.'
+        ]
+    },
     {
         id: 'hr-intern-1',
         title: 'HR Intern',
@@ -378,6 +443,8 @@ export default function CareersPage() {
                             <SelectValue placeholder="Select Role" />
                         </SelectTrigger>
                         <SelectContent className="bg-[#002855] border-white/10 text-white">
+                            <SelectItem value="Growth & Outreach Associate — Intern" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">Growth & Outreach Associate — Intern</SelectItem>
+                            <SelectItem value="Market Intelligence & Research Associate — Intern" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">Market Intelligence & Research Associate — Intern</SelectItem>
                             <SelectItem value="HR Intern" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">HR Intern</SelectItem>
                             <SelectItem value="HR Executive" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">HR Executive</SelectItem>
                             <SelectItem value="Business Development Executive" className="focus:bg-[#8bc34a]/20 focus:text-white cursor-pointer hover:bg-white/10">Business Development Executive</SelectItem>
@@ -492,18 +559,44 @@ export default function CareersPage() {
                                             <div className="bg-[#002855]/50 p-3 rounded-2xl text-[#8bc34a] group-hover:scale-110 transition-transform duration-300">
                                                 <Briefcase className="w-6 h-6" />
                                             </div>
-                                            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-blue-100 border border-white/5">
-                                                {job.type}
-                                            </span>
+                                            <div className="flex items-center gap-2">
+                                                {job.duration && (
+                                                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#8bc34a]/15 text-[#8bc34a] border border-[#8bc34a]/30">
+                                                        {job.duration}
+                                                    </span>
+                                                )}
+                                                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-blue-100 border border-white/5">
+                                                    {job.type}
+                                                </span>
+                                            </div>
                                         </div>
                                         <h3 className="text-2xl font-bold mb-2 group-hover:text-[#8bc34a] transition-colors">{job.title}</h3>
-                                        <div className="flex items-center gap-2 text-sm text-blue-200 mb-4">
-                                            <MapPin className="w-4 h-4" /> {job.location}
+                                        <div className="flex items-center gap-2 text-sm text-blue-200 mb-3">
+                                            <MapPin className="w-4 h-4 flex-shrink-0" /> {job.location}
                                         </div>
-                                        <p className="text-blue-100 text-sm line-clamp-3 mb-6 flex-grow leading-relaxed">
+
+                                        {job.mission && (
+                                            <div className="text-xs font-medium text-[#8bc34a] bg-[#8bc34a]/10 border border-[#8bc34a]/20 rounded-xl px-3 py-2 mb-3">
+                                                <span className="font-semibold text-white/90">The mission: </span>
+                                                {job.mission}
+                                            </div>
+                                        )}
+
+                                        <p className="text-blue-100 text-sm line-clamp-3 mb-4 flex-grow leading-relaxed">
                                             {job.description}
                                         </p>
-                                        <div className="flex items-center text-[#8bc34a] text-sm font-semibold group-hover:translate-x-2 transition-transform duration-300 mt-auto">
+
+                                        {job.tags && job.tags.length > 0 && (
+                                            <div className="flex flex-wrap gap-1.5 mb-4">
+                                                {job.tags.map(tag => (
+                                                    <span key={tag} className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/5 text-blue-200 border border-white/10">
+                                                        {tag}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        )}
+
+                                        <div className="flex items-center text-[#8bc34a] text-sm font-semibold group-hover:translate-x-2 transition-transform duration-300 mt-auto pt-2">
                                             View Details & Apply <ChevronRight className="w-4 h-4 ml-1" />
                                         </div>
                                     </motion.div>
@@ -549,21 +642,46 @@ export default function CareersPage() {
                                 <div className="lg:col-span-2 space-y-6 sticky top-32">
                                     <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl">
                                         <div className="mb-8 border-b border-white/10 pb-8">
-                                            <div className="flex items-center gap-3 mb-4">
+                                            <div className="flex flex-wrap items-center gap-2 mb-4">
                                                 <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#8bc34a]/20 text-[#8bc34a]">
                                                     {selectedJob.department}
                                                 </span>
                                                 <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-blue-100">
                                                     {selectedJob.type}
                                                 </span>
+                                                {selectedJob.duration && (
+                                                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#8bc34a]/15 text-[#8bc34a] border border-[#8bc34a]/30">
+                                                        {selectedJob.duration}
+                                                    </span>
+                                                )}
                                             </div>
                                             <h2 className="text-3xl font-bold mb-4">{selectedJob.title}</h2>
-                                            <div className="flex flex-col gap-3 text-sm text-blue-200">
+
+                                            {selectedJob.mission && (
+                                                <div className="mb-4 p-3.5 rounded-2xl bg-[#8bc34a]/10 border border-[#8bc34a]/20 text-sm text-blue-100 leading-relaxed">
+                                                    <span className="font-bold text-[#8bc34a] block text-xs uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                                                        <Sparkles className="w-3.5 h-3.5" /> The Mission
+                                                    </span>
+                                                    {selectedJob.mission}
+                                                </div>
+                                            )}
+
+                                            {selectedJob.tags && selectedJob.tags.length > 0 && (
+                                                <div className="flex flex-wrap gap-1.5 mb-4">
+                                                    {selectedJob.tags.map(tag => (
+                                                        <span key={tag} className="text-xs font-medium px-2.5 py-1 rounded-lg bg-white/10 text-blue-200 border border-white/10">
+                                                            {tag}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            )}
+
+                                            <div className="flex flex-col gap-2.5 text-sm text-blue-200">
                                                 <div className="flex items-center gap-2">
-                                                    <MapPin className="w-4 h-4" /> {selectedJob.location}
+                                                    <MapPin className="w-4 h-4 flex-shrink-0" /> {selectedJob.location}
                                                 </div>
                                                 <div className="flex items-center gap-2">
-                                                    <Clock className="w-4 h-4" /> Actively Hiring
+                                                    <Clock className="w-4 h-4 flex-shrink-0" /> {selectedJob.duration ? `Duration: ${selectedJob.duration} • Actively Hiring` : 'Actively Hiring'}
                                                 </div>
                                             </div>
                                         </div>
@@ -577,7 +695,7 @@ export default function CareersPage() {
                                             </div>
 
                                             <div>
-                                                <h3 className="text-xl font-semibold mb-3 text-white">Key Responsibilities</h3>
+                                                <h3 className="text-xl font-semibold mb-3 text-white">What You&apos;ll Do</h3>
                                                 <ul className="space-y-3">
                                                     {selectedJob.responsibilities.map((req, i) => (
                                                         <li key={i} className="flex items-start text-sm text-blue-100 leading-relaxed">
@@ -589,7 +707,7 @@ export default function CareersPage() {
                                             </div>
 
                                             <div>
-                                                <h3 className="text-xl font-semibold mb-3 text-white">Requirements</h3>
+                                                <h3 className="text-xl font-semibold mb-3 text-white">Who Should Apply</h3>
                                                 <ul className="space-y-3">
                                                     {selectedJob.requirements.map((req, i) => (
                                                         <li key={i} className="flex items-start text-sm text-blue-100 leading-relaxed">
@@ -599,6 +717,22 @@ export default function CareersPage() {
                                                     ))}
                                                 </ul>
                                             </div>
+
+                                            {selectedJob.benefits && selectedJob.benefits.length > 0 && (
+                                                <div>
+                                                    <h3 className="text-xl font-semibold mb-3 text-white flex items-center gap-2">
+                                                        <Award className="w-5 h-5 text-[#8bc34a]" /> What You&apos;ll Walk Away With
+                                                    </h3>
+                                                    <ul className="space-y-3">
+                                                        {selectedJob.benefits.map((benefit, i) => (
+                                                            <li key={i} className="flex items-start text-sm text-blue-100 leading-relaxed">
+                                                                <div className="mr-3 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#8bc34a] flex-shrink-0" />
+                                                                {benefit}
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
                                 </div>
