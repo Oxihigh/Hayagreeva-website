@@ -14,7 +14,11 @@ export interface RazorpayPayment {
     id: string
     status: string
     created_at: number
+    order_id?: string
 }
+
+// "authorized" counts too: with manual capture the money is already blocked on the student's account.
+export const isPaid = (payment: RazorpayPayment) => payment.status === 'captured' || payment.status === 'authorized'
 
 export interface RazorpayOrder {
     id: string
@@ -44,8 +48,25 @@ export async function razorpay<T>(keys: RazorpayKeys, path: string, init: { meth
         signal: AbortSignal.timeout(10_000),
     })
     const data = await res.json().catch(() => ({}))
-    if (!res.ok) throw new Error(`Razorpay ${res.status}: ${data?.error?.description ?? 'request failed'}`)
+    if (!res.ok) throw Object.assign(new Error(`Razorpay ${res.status}: ${data?.error?.description ?? 'request failed'}`), { status: res.status })
     return data as T
+}
+
+/**
+ * Reads one order and its payments directly. Razorpay's order search (the receipt lookup) shows a new order only
+ * after about 25 seconds, but a direct read is always current. Returns null when the order belongs to another
+ * registration or Razorpay does not know it (say, an order saved in test mode, after switching to live keys).
+ */
+export async function fetchOrderWithPayments(keys: RazorpayKeys, orderId: string, receipt: string): Promise<RazorpayOrder | null> {
+    try {
+        const order = await razorpay<RazorpayOrder>(keys, `/orders/${orderId}`)
+        if (order.receipt !== receipt) return null
+        const payments = await razorpay<{ items: RazorpayPayment[] }>(keys, `/orders/${orderId}/payments`)
+        return { ...order, payments: { items: payments.items } }
+    } catch (error) {
+        if ((error as { status?: number }).status === 400) return null
+        throw error // Razorpay unreachable: let the student retry rather than risk a second order
+    }
 }
 
 // One fixed receipt per student + program, so a retry finds the earlier order instead of making a new one.
@@ -54,9 +75,20 @@ export function receiptFor(email: string, program: string): string {
     return RECEIPT_PREFIX + hash.slice(0, 30) // Razorpay caps receipts at 40 chars
 }
 
+// Constant-time check of a Razorpay HMAC-SHA256 signature (hex). Compares bytes, so any input is safe to pass.
+function hmacMatches(payload: string, signature: string, secret: string): boolean {
+    const expected = Buffer.from(crypto.createHmac('sha256', secret).update(payload).digest('hex'))
+    const given = Buffer.from(signature)
+    return expected.length === given.length && crypto.timingSafeEqual(expected, given)
+}
+
 export function verifySignature(orderId: string, paymentId: string, signature: string, secret: string): boolean {
-    const expected = crypto.createHmac('sha256', secret).update(`${orderId}|${paymentId}`).digest('hex')
-    return expected.length === signature.length && crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature))
+    return hmacMatches(`${orderId}|${paymentId}`, signature, secret)
+}
+
+// Razorpay signs each webhook's raw body with the secret entered when the webhook was created in its dashboard.
+export function verifyWebhookSignature(body: string, signature: string, secret: string): boolean {
+    return hmacMatches(body, signature, secret)
 }
 
 /**
@@ -67,8 +99,7 @@ export function verifySignature(orderId: string, paymentId: string, signature: s
  */
 export function findRegistration(orders: RazorpayOrder[], amount: number) {
     for (const order of orders) {
-        // "authorized" counts too: with manual capture the money is already blocked on the student's account.
-        const payment = order.payments?.items.find((p) => p.status === 'captured' || p.status === 'authorized')
+        const payment = order.payments?.items.find(isPaid)
         if (payment || (order.status === 'paid' && !order.payments)) return { paid: { order, payment } }
     }
     return { pending: orders.find((o) => o.status !== 'paid' && o.amount === amount) }
@@ -100,6 +131,9 @@ export async function notifyTeamOnce(keys: RazorpayKeys, order: RazorpayOrder, p
         ['Email', notes.email],
         ['Phone', notes.phone],
         ['College / Institute', notes.college],
+        ['USN / College ID', notes.usn],
+        ['Branch', notes.branch],
+        ['Semester', notes.semester],
         ['Program', notes.program],
         ['Amount Paid', `INR ${(order.amount / 100).toLocaleString('en-IN')}`],
         ['Razorpay Payment ID', paymentId ?? 'see Razorpay dashboard'],
